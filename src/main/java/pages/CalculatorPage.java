@@ -6,13 +6,13 @@ import org.openqa.selenium.support.FindBy;
 
 import utils.InputFields;
 import utils.LocatorsCalculatorPage;
+import utils.URLs;
 
-public class CalculatorPage extends HomePage{
-  
+public class CalculatorPage extends BasePage {
 
-    public static final String PRICE_CALCULATOR_URL = "https://cloud.google.com/products/calculator";
+    @FindBy(css = LocatorsCalculatorPage.SELECTED_PRODUCT_TITLE)
+    private WebElement selectedProductTitle;
 
-    
     @FindBy(className = LocatorsCalculatorPage.ADD_TO_ESTIMATE_BUTTON)
     private WebElement addToEstimateButton;
 
@@ -31,11 +31,45 @@ public class CalculatorPage extends HomePage{
     @FindBy(xpath = LocatorsCalculatorPage.VM_CLASS_BUTTON)
     private WebElement vmClassButton;
 
-      public CalculatorPage(WebDriver driver) {
+    @FindBy(xpath = LocatorsCalculatorPage.MACHINE_SERIES_LISTBOX)
+    private WebElement machineSeriesLsitbox;
+
+    @FindBy(xpath = LocatorsCalculatorPage.N1_SERIES_LISTBOX_OPTION)
+    private WebElement n1SeriesListboxOption;
+
+    @FindBy(xpath = LocatorsCalculatorPage.MACHINE_TYPE_LISTBOX)
+    private WebElement machineTypeListbox;
+
+    @FindBy(xpath = LocatorsCalculatorPage.N1_STANDARD_8_MACHINE_TYPE_LISTBOX_OPTION)
+    private WebElement n1Standard8MachineTypeListboxOption;
+
+    @FindBy(xpath = LocatorsCalculatorPage.ADD_GPUS_SWITCH)
+    private WebElement addGPUsSwitch;
+
+    @FindBy(xpath = LocatorsCalculatorPage.GPU_TYPE_LISTBOX)
+    private WebElement gpuTypeListbox;
+
+    @FindBy(xpath = LocatorsCalculatorPage.GPU_TYPE_LISTBOX_OPTION)
+    private WebElement gpuTypeListboxOption;
+
+    @FindBy(xpath = LocatorsCalculatorPage.SSD_LISTBOX)
+    private WebElement ssdListbox;
+
+    @FindBy(xpath = LocatorsCalculatorPage.SSD_LISTBOX_OPTION)
+    private WebElement ssdListboxOption;
+
+    @FindBy(xpath = LocatorsCalculatorPage.SHARE_ESTIMATE_BUTTON)
+    private WebElement shareEstimateButton;
+
+    @FindBy(xpath = LocatorsCalculatorPage.COPY_LINK_BUTTON)
+    private WebElement copyLinkButton;
+
+    @FindBy(css = LocatorsCalculatorPage.OPEN_ESTIMATE_SUMMARY_BUTTON)
+    private WebElement openEstimateSummaryButton;
+
+    public CalculatorPage(WebDriver driver) {
         super(driver);
     }
-
-
 
     public CalculatorPage clickAddToEstimate() {
         clickElement(addToEstimateButton);
@@ -50,11 +84,24 @@ public class CalculatorPage extends HomePage{
     public CalculatorPage fillComputeEngineForm() {
         numOfInstancesField.clear();
         inputString(numOfInstancesField, InputFields.NUM_OF_INSTANCES);
-        clickElement(osSoftwareListBox);
-        clickElement(osSoftwareOption);
-        clickElement(vmClassButton);
 
+        clickElement(machineSeriesLsitbox, n1SeriesListboxOption);
+        clickElement(n1SeriesListboxOption);
+        // clickListboxElement(machineTypeListbox,n1Standard8MachineTypeListboxOption);
+        // clickElement(n1Standard8MachineTypeListboxOption);
+        // clickElement(addGPUsSwitch);
 
         return this;
+    }
+
+    public String copyLinkToSend() {
+
+        clickElement(openEstimateSummaryButton);
+        URLs.ESTIMATED_SUMMARY = switchToNewTabAndGetUrl();
+        return  URLs.ESTIMATED_SUMMARY;
+    }
+
+    public String getSelectedProductTitle() {
+        return selectedProductTitle.getText();
     }
 }

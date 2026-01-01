@@ -8,6 +8,7 @@ import utils.LocatorsHomePage;
 
 public class HomePage extends BasePage {
 
+
     @FindBy(css = LocatorsHomePage.SEARCH_BUTTON)
     private WebElement searchButton;
 
@@ -31,10 +32,16 @@ public class HomePage extends BasePage {
     public HomePage searchPriceCalculator() {
         clickElement(searchButton);
         inputString(inputSearchField, InputFields.SEARCH_CALCULATOR_TEXT);
-        clickElement(completeSearchButton);
+        clickElement(completeSearchButton, searchCalculatorResult);
+        return this;
+    }
+
+    public HomePage selectSearchResult(){
         clickElement(searchCalculatorResult);
         return this;
     }
+
+    
 
     
 

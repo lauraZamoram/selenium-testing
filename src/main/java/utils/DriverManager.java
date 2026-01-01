@@ -14,7 +14,7 @@ public class DriverManager {
 
     public static WebDriver getDriver(){
         if (driver==null) {
-            switch (System.getProperty("browser")) {
+            switch (System.getProperty("browser","edge")) {
                 case "firefox":
                     WebDriverManager.firefoxdriver().setup();
                     driver = new FirefoxDriver();
