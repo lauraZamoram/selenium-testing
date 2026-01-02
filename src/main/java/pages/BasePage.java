@@ -7,8 +7,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.PageFactory;
+import utils.LoggerConfig;
 
 public abstract class BasePage {
+
+    
     private WebDriverWait wait;
     public WebDriver driver;
 
@@ -22,6 +25,7 @@ public abstract class BasePage {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         driver.get(URL);
         driver.manage().window().maximize();
+        LoggerConfig.logger.info("Page opened");
         return this;
     }
 
@@ -44,6 +48,7 @@ public abstract class BasePage {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
+        LoggerConfig.logger.info("Element clicked");
         return this;
     }
 
@@ -62,6 +67,7 @@ public abstract class BasePage {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         // Wait for dropdown open (ARIA-based)
         wait.until(ExpectedConditions.visibilityOf(elementToWaitFor) );
+        LoggerConfig.logger.info("Listbox clicked");
         return this;
     }
 
@@ -84,12 +90,14 @@ public abstract class BasePage {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
+        LoggerConfig.logger.info("Element clicked with wait for another element");
         return this;
     }
 
     public BasePage inputString(WebElement element, String data) {
         wait.until(ExpectedConditions.visibilityOf(element));
         element.sendKeys(data);
+        LoggerConfig.logger.info("Data sent to Input element");
         return this;
     }
 
@@ -104,12 +112,14 @@ public abstract class BasePage {
             return driver.getCurrentUrl();
         }
     }
+    LoggerConfig.logger.warn("WebDriver is switching to a new tab");
     return null;
 }
 
 
     private BasePage initWait() {
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        LoggerConfig.logger.info("Wait initialized");
         return this;
     }
 

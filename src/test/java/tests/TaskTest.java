@@ -61,6 +61,12 @@ public class TaskTest {
 
     }
 
+    @Test(priority = 6)
+    public void openYOPmailTest(){
+        yopMailPage.openPage(URLs.YOPMAIL);
+        Assert.assertEquals(driver.getCurrentUrl(), URLs.YOPMAIL);
+    }
+
    
 
 

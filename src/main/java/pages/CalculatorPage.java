@@ -3,13 +3,14 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import utils.LoggerConfig;
 
 import utils.InputFields;
 import utils.LocatorsCalculatorPage;
 import utils.URLs;
 
 public class CalculatorPage extends BasePage {
-
+    
     @FindBy(css = LocatorsCalculatorPage.SELECTED_PRODUCT_TITLE)
     private WebElement selectedProductTitle;
 
@@ -73,11 +74,13 @@ public class CalculatorPage extends BasePage {
 
     public CalculatorPage clickAddToEstimate() {
         clickElement(addToEstimateButton);
+        LoggerConfig.logger.info("'Add to estimate' button clicked");
         return this;
     }
 
     public CalculatorPage clickComputeEngine() {
         clickElement(addComputeEngineButton);
+        LoggerConfig.logger.info("Compute Engine resource selected");
         return this;
     }
 
@@ -90,7 +93,7 @@ public class CalculatorPage extends BasePage {
         // clickListboxElement(machineTypeListbox,n1Standard8MachineTypeListboxOption);
         // clickElement(n1Standard8MachineTypeListboxOption);
         // clickElement(addGPUsSwitch);
-
+        LoggerConfig.logger.info("Compute Engine form completed");
         return this;
     }
 
@@ -98,6 +101,7 @@ public class CalculatorPage extends BasePage {
 
         clickElement(openEstimateSummaryButton);
         URLs.ESTIMATED_SUMMARY = switchToNewTabAndGetUrl();
+        LoggerConfig.logger.warn("Webdriver has switched to a new page");
         return  URLs.ESTIMATED_SUMMARY;
     }
 

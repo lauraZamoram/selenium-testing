@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import utils.InputFields;
 import utils.LocatorsHomePage;
+import utils.LoggerConfig;
 
 public class HomePage extends BasePage {
 
@@ -33,11 +34,13 @@ public class HomePage extends BasePage {
         clickElement(searchButton);
         inputString(inputSearchField, InputFields.SEARCH_CALCULATOR_TEXT);
         clickElement(completeSearchButton, searchCalculatorResult);
+        LoggerConfig.logger.info("The GCP Price calculator has been searched");
         return this;
     }
 
     public HomePage selectSearchResult(){
         clickElement(searchCalculatorResult);
+        LoggerConfig.logger.info("The link of Price Calculator Page has been clicked");
         return this;
     }
 
