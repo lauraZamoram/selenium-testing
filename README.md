@@ -1,4 +1,4 @@
-# Frameworks Task
+# Design Patterns Task
 
 This is a Selenium-based test automation framework built in Java using Maven. It provides automated tests for web applications, including YOPmail and GCP services.
 
