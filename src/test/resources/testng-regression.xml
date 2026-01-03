@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="Suite Name">
-   <test name="Test Name">
+<suite name="Regression">
+
+   <test name="GCP tests">
+        <groups>
+           <run>
+               <include name="regression" />
+           </run>
+       </groups>
        <classes>
-           <class name="packageName.ClassName"/>
+           <class name="tests.GCPTest"/>
        </classes>
    </test>
+
+   <test name="YOPmail tests">
+        <groups>
+           <run>
+               <include name="regression" />
+           </run>
+       </groups>
+       <classes>
+           <class name="tests.YOPmailTest"/>
+       </classes>
+   </test>
+
 </suite>

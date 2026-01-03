@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Smoke">
-   <test name="Test Name">
+
+   <test name="GCP tests">
+        <groups>
+           <run>
+               <include name="smoke" />
+           </run>
+       </groups>
+       <classes>
+           <class name="tests.GCPTest"/>
+       </classes>
+   </test>
+
+   <test name="YOPmail tests">
+        <groups>
+           <run>
+               <include name="smoke" />
+           </run>
+       </groups>
        <classes>
            <class name="tests.YOPmailTest"/>
        </classes>
    </test>
+
 </suite>

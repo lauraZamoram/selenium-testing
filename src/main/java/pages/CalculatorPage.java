@@ -9,6 +9,10 @@ import utils.InputFields;
 import utils.LocatorsCalculatorPage;
 import utils.URLs;
 
+/**
+ * Page object class for interacting with the Google Cloud Calculator page.
+ * Provides methods to add resources to estimates, fill forms, and retrieve information.
+ */
 public class CalculatorPage extends BasePage {
     
     @FindBy(css = LocatorsCalculatorPage.SELECTED_PRODUCT_TITLE)
@@ -68,22 +72,44 @@ public class CalculatorPage extends BasePage {
     @FindBy(css = LocatorsCalculatorPage.OPEN_ESTIMATE_SUMMARY_BUTTON)
     private WebElement openEstimateSummaryButton;
 
+    /**
+     * Constructor for CalculatorPage.
+     * Initializes the page object with the provided WebDriver instance.
+     *
+     * @param driver The WebDriver instance for browser interactions.
+     */
     public CalculatorPage(WebDriver driver) {
         super(driver);
     }
 
+    /**
+     * Clicks the "Add to estimate" button to start adding a new resource.
+     *
+     * @return The current CalculatorPage instance for method chaining.
+     */
     public CalculatorPage clickAddToEstimate() {
         clickElement(addToEstimateButton);
         LoggerConfig.logger.info("'Add to estimate' button clicked");
         return this;
     }
 
+    /**
+     * Clicks the "Add Compute Engine" button to select Compute Engine as the resource type.
+     *
+     * @return The current CalculatorPage instance for method chaining.
+     */
     public CalculatorPage clickComputeEngine() {
         clickElement(addComputeEngineButton);
         LoggerConfig.logger.info("Compute Engine resource selected");
         return this;
     }
 
+    /**
+     * Fills the Compute Engine form with predefined values, including number of instances and machine series.
+     * Note: Some form fields are commented out and not currently fille because of so many failed locators.
+     *
+     * @return The current CalculatorPage instance for method chaining.
+     */
     public CalculatorPage fillComputeEngineForm() {
         numOfInstancesField.clear();
         inputString(numOfInstancesField, InputFields.NUM_OF_INSTANCES);
@@ -97,6 +123,12 @@ public class CalculatorPage extends BasePage {
         return this;
     }
 
+    /**
+     * Opens the estimate summary in a new tab and retrieves the URL for sharing.
+     * Updates the URLs.ESTIMATED_SUMMARY with the new URL.
+     *
+     * @return The URL of the estimate summary page.
+     */
     public String copyLinkToSend() {
 
         clickElement(openEstimateSummaryButton);
@@ -105,6 +137,11 @@ public class CalculatorPage extends BasePage {
         return  URLs.ESTIMATED_SUMMARY;
     }
 
+    /**
+     * Retrieves the title of the selected product from the page.
+     *
+     * @return The text of the selected product title element.
+     */
     public String getSelectedProductTitle() {
         return selectedProductTitle.getText();
     }
