@@ -3,8 +3,9 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import utils.InputFields;
-import utils.LocatorsHomePage;
+
+import data.InputFields;
+import pages.locators.LocatorsHomePage;
 import utils.LoggerConfig;
 
 /**

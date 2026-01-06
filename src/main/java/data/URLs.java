@@ -1,4 +1,6 @@
-package utils;
+package data;
+
+import utils.TestDataReader;
 
 /**
  * Utility class containing URL constants used throughout the application.

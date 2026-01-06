@@ -3,11 +3,10 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import data.InputFields;
+import data.URLs;
+import pages.locators.LocatorsCalculatorPage;
 import utils.LoggerConfig;
-
-import utils.InputFields;
-import utils.LocatorsCalculatorPage;
-import utils.URLs;
 
 /**
  * Page object class for interacting with the Google Cloud Calculator page.

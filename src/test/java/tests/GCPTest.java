@@ -9,10 +9,12 @@ import org.testng.annotations.Listeners;
 import pages.HomePage;
 
 import org.testng.annotations.Test;
+
+import data.ExpectedResults;
+import data.URLs;
+
 import org.testng.Assert;
 import pages.CalculatorPage;
-import utils.URLs;
-import utils.ExpectedResults;
 import utils.TestListener;
 
 @Listeners({TestListener.class})

@@ -5,8 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import utils.InputFields;
-import utils.LocatorsYOPmailPage;
+import data.InputFields;
+import pages.locators.LocatorsYOPmailPage;
 import utils.LoggerConfig;
 
 /**

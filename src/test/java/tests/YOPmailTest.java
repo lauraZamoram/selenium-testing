@@ -5,13 +5,15 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+
+import data.ExpectedResults;
+import data.InputFields;
+import data.URLs;
+
 import org.testng.Assert;
 
 import pages.YOPmailPage;
 import utils.DriverManager;
-import utils.ExpectedResults;
-import utils.URLs;
-import utils.InputFields;
 import utils.TestListener;
 
 @Listeners({TestListener.class})

@@ -1,4 +1,4 @@
-package utils;
+package pages.locators;
 
 public class LocatorsCalculatorPage {
     public static final String ADD_TO_ESTIMATE_BUTTON = "UywwFc-vQzf8d";

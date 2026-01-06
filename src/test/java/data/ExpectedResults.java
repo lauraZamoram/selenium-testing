@@ -1,4 +1,4 @@
-package utils;
+package data;
 
 /**
  * Enum containing expected result strings used in tests.

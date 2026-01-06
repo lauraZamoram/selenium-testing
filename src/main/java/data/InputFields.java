@@ -1,4 +1,6 @@
-package utils;
+package data;
+
+import utils.TestDataReader;
 
 /**
  * Utility class containing input field constants used in Web Pages.
