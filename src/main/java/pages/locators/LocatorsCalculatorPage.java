@@ -1,6 +1,7 @@
 package pages.locators;
 
-public class LocatorsCalculatorPage {
+public interface LocatorsCalculatorPage {
+
     public static final String ADD_TO_ESTIMATE_BUTTON = "UywwFc-vQzf8d";
     public static final String ADD_COMPUTE_ENGINE_BUTTON = ".d5NbRd-EScbFb-JIbuQc.PtwYlf";
     public static final String NUM_OF_INSTANCES_FIELD = "c18";

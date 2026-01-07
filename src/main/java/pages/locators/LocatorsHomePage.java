@@ -1,6 +1,6 @@
 package pages.locators;
 
-public class LocatorsHomePage {
+public interface LocatorsHomePage {
 
     public static final String SEARCH_BUTTON = ".YSM5S";
     public static final String INPUT_SEARCH_FIELD = "/html/body/c-wiz[2]/header/div[2]/div[1]/div/div[2]/div[2]/div[1]/div/div/div[2]/form/div/div[1]/div/span[2]/input";

@@ -3,66 +3,54 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-
 import data.InputFields;
 import pages.locators.LocatorsHomePage;
-import utils.LoggerConfig;
 
 /**
- * Page object class for interacting with the Google Cloud home page.
- * Provides methods to search for the price calculator and select search results.
+ * Page object to interact with the Google Cloud home page.
+ * Provides methods to get to the price calculator page.
  */
-public class HomePage extends BasePage {
+public class HomePage extends BasePage implements LocatorsHomePage, InputFields{
 
-
-    @FindBy(css = LocatorsHomePage.SEARCH_BUTTON)
+    @FindBy(css = SEARCH_BUTTON)
     private WebElement searchButton;
 
-    @FindBy(xpath = LocatorsHomePage.INPUT_SEARCH_FIELD)
+    @FindBy(xpath = INPUT_SEARCH_FIELD)
     private WebElement inputSearchField;
 
-    @FindBy(xpath = LocatorsHomePage.COMPLETE_SEARCH_BUTTON)
+    @FindBy(xpath = COMPLETE_SEARCH_BUTTON)
     private WebElement completeSearchButton;
 
-    @FindBy(css = LocatorsHomePage.SEARCH_CALCULATOR_RESULT)
+    @FindBy(css = SEARCH_CALCULATOR_RESULT)
     private WebElement searchCalculatorResult;
 
-    
-
-
-
     /**
-     * Constructor for HomePage.
-     * Initializes the page object with the provided WebDriver instance.
-     *
-     * @param driver The WebDriver instance for browser interactions.
+     * Initializes the page object with the WebDriver instance.
+     * @param driver The WebDriver instance.
      */
     public HomePage(WebDriver driver) {
         super(driver);
     }
 
     /**
-     * Searches for the GCP Price Calculator by clicking the search button,
-     * entering the search text, and completing the search to display results.
-     *
+     * Searches for the GCP Price Calculator to get the displayed results.
      * @return The current HomePage instance for method chaining.
      */
     public HomePage searchPriceCalculator() {
         clickElement(searchButton);
-        inputString(inputSearchField, InputFields.SEARCH_CALCULATOR_TEXT);
+        inputString(inputSearchField, SEARCH_CALCULATOR_TEXT);
         clickElement(completeSearchButton, searchCalculatorResult);
-        LoggerConfig.logger.info("The GCP Price calculator has been searched");
+        logger.info("The GCP Price calculator has been searched");
         return this;
     }
 
     /**
-     * Selects the search result for the Price Calculator by clicking on it.
-     *
+     * Selects the search result for the Price Calculator to get to the Calculator GCP Page.
      * @return The current HomePage instance for method chaining.
      */
     public HomePage selectSearchResult(){
         clickElement(searchCalculatorResult);
-        LoggerConfig.logger.info("The link of Price Calculator Page has been clicked");
+        logger.info("The link of Price Calculator Page has been clicked");
         return this;
     }
 

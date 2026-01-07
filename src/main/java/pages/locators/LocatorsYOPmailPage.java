@@ -1,6 +1,6 @@
 package pages.locators;
 
-public class LocatorsYOPmailPage {
+public interface LocatorsYOPmailPage {
     public static final String NAME_INPUT_FIELD = "ycptinput";
     public static final String ENTER_NAME_BUTTON = "button[title='Check Inbox @yopmail.com']";
     public static final String WRITE_EMAIL_BUTTON = "newmail";
