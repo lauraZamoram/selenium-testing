@@ -11,22 +11,24 @@ import data.InputFields;
 import data.URLs;
 
 import org.testng.Assert;
-
+import pages.factory.PageTypes;
 import pages.CalculatorPage;
 import pages.YOPmailPage;
+import pages.factory.EmailFactory;
 import utils.DriverManager;
 import utils.TestListener;
 
 @Listeners({TestListener.class})
-public class YOPmailTest implements InputFields, URLs, ExpectedResults {
+public class YOPmailTest implements InputFields, URLs, ExpectedResults, PageTypes {
+    private static final EmailFactory emailfactory =  new EmailFactory();
     private WebDriver driver;
     private YOPmailPage yopMailPage;
 
     @BeforeClass(alwaysRun = true)
     public void openPage() {
         driver = DriverManager.getDriver();
-        yopMailPage = new YOPmailPage(driver);
-        yopMailPage.openPage(YOPMAIL);
+        yopMailPage = (YOPmailPage) emailfactory.getPage(YOPMAIL);
+        yopMailPage.openPage(YOPMAIL_URL);
     }
 
     @AfterClass(alwaysRun = true)

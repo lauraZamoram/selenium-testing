@@ -109,16 +109,14 @@ public class CalculatorPage extends BasePage implements LocatorsCalculatorPage, 
 
         clickElement(machineSeriesLsitbox, n1SeriesListboxOption);
         clickElement(n1SeriesListboxOption);
-        // clickListboxElement(machineTypeListbox,n1Standard8MachineTypeListboxOption);
-        // clickElement(n1Standard8MachineTypeListboxOption);
-        // clickElement(addGPUsSwitch);
+        
         logger.info("Compute Engine form completed");
         return this;
     }
 
     /**
      * Opens the estimate summary in a new tab and returns the URL to copy the URL for sharing.
-     * Updates the URLs.ESTIMATED_SUMMARY with the new URL to save it for later.
+     * Updates the ClaculatorPage.ESTIMATED_SUMMARY with the new URL to save it for later.
      * @return The URL of the estimate summary page.
      */
     public String copyLinkToSend() {

@@ -7,10 +7,13 @@ This is a Selenium-based test automation framework built in Java using Maven. It
 - Page Object Model implementation for maintainable and reusable code
 - Cross-browser testing support (Chrome, Firefox, Edge)
 - TestNG for test management and execution
-- Logging with Log4j for detailed test execution logs
+- Logging implementation with Log4j2 
+- Logging api with slf4j
 - WebDriverManager for automatic WebDriver management
 - Environment-specific configurations (dev, qa)
 - Test suites for smoke and regression testing
+- Decorator pattern for click actions and logging
+- Factory pattern for dynamic page object creation
 
 ## Project Structure
 
@@ -22,34 +25,46 @@ frameworks-task/
 ├── src/
 │   ├── main/
 │   │   └── java/
+│   │       ├── data/
+│   │       │   ├── InputFields.java       # Input data constants
+│   │       │   └── URLs.java              # URL constants
 │   │       ├── pages/
 │   │       │   ├── BasePage.java          # Base class for page objects
-│   │       │   ├── CalculatorPage.java    # Page object for calculator functionality
+│   │       │   ├── CalculatorPage.java    # Page object for calculator 
 │   │       │   ├── HomePage.java          # Page object for GCP home page
-│   │       │   └── YOPmailPage.java       # Page object for YOPmail interactions
+│   │       │   ├── YOPmailPage.java       # Page object for YOPmail 
+│   │       │   ├── factory/
+│   │       │   │   ├── EmailFactory.java  # Factory for email page objects
+│   │       │   │   ├── GcpFactory.java    # Factory for GCP page objects
+│   │       │   │   ├── PageObjectFactory.java # Main factory for page objects
+│   │       │   │   └── PageTypes.java     # Constants for page types
+│   │       │   └── locators/
+│   │       │       ├── LocatorsCalculatorPage.java # Locators for calculator page
+│   │       │       ├── LocatorsHomePage.java       # Locators for home page
+│   │       │       └── LocatorsYOPmailPage.java    # Locators for YOPmail page
 │   │       └── utils/
 │   │           ├── DriverManager.java     # WebDriver management utility
-│   │           ├── ExpectedResults.java   # Expected test results constants
-│   │           ├── InputFields.java       # Input data constants
-│   │           ├── LocatorsCalculatorPage.java  # Locators for calculator page
-│   │           ├── LocatorsHomePage.java  # Locators for home page
-│   │           ├── LocatorsYOPmailPage.java     # Locators for YOPmail page
-│   │           ├── LoggerConfig.java      # Logging configuration
 │   │           ├── TestDataReader.java    # Test data reading utility
-│   │           └── URLs.java              # URL constants
+│   │           └── decorators/
+│   │               ├── ClickAction.java           # Interface for click actions
+│   │               ├── ClickActionDecorator.java  # Decorator base class
+│   │               ├── ClickActionImpl.java       # Click action implementation
+│   │               └── LoggingClickDecorator.java # Logging decorator for click actions
 │   └── test/
 │       ├── java/
+│       │   ├── data/
+│       │   │   └── ExpectedResults.java   # Expected test results constants
 │       │   ├── tests/
 │       │   │   ├── GCPTest.java           # Test class for GCP functionality
 │       │   │   └── YOPmailTest.java       # Test class for YOPmail functionality
 │       │   └── utils/
 │       │       └── TestListener.java      # TestNG listener for test events
 │       └── resources/
-│           ├── dev.properties            # Development environment properties
-│           ├── qa.properties             # QA environment properties
-│           ├── log4j2.xml                # Log4j configuration
-│           ├── testng-regression.xml     # TestNG regression test suite
-│           └── testng-smoke.xml          # TestNG smoke test suite
+│           ├── dev.properties             # Development environment properties
+│           ├── qa.properties              # QA environment properties
+│           ├── log4j2.xml                 # Log4j configuration
+│           ├── testng-regression.xml      # TestNG regression test suite
+│           └── testng-smoke.xml           # TestNG smoke test suite
 └── target/                               # Maven build output directory
 ```
 
@@ -114,7 +129,9 @@ mvn test -Denvironment=qa
 - Selenium WebDriver 4.39.0
 - WebDriverManager 6.3.3
 - TestNG 7.11.0
-- Log4j 2.25.3
+- Log4j core and api 2.25.3
+- Log4j - SLF4j2 bridge 2.25.3
+- SLF4j2 api 2.0.17
 
 ## Contributing
 
@@ -125,6 +142,4 @@ mvn test -Denvironment=qa
 5. Run the test suite
 6. Submit a pull request
 
-## License
 
-This project is licensed under the MIT License.

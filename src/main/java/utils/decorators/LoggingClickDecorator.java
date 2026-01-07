@@ -14,7 +14,7 @@ public class LoggingClickDecorator extends ClickActionDecorator {
 
     @Override
     public void click(WebElement element) {
-        logger.info("Clicking element: {}", element);
+        logger.info("Clicking element: {}", element.getText());
         super.click(element);
         logger.info("Element clicked successfully");
     }
