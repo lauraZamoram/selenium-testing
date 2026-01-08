@@ -7,11 +7,7 @@ import utils.DriverManager;
 
 public class ClickActionImpl implements ClickAction {
 
-    
-
-    public ClickActionImpl() {
-    }
-
+   
     @Override
     public void click(WebElement element) {
         ((JavascriptExecutor) DriverManager.getDriver())

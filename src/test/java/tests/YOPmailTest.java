@@ -21,12 +21,11 @@ import utils.TestListener;
 @Listeners({TestListener.class})
 public class YOPmailTest implements InputFields, URLs, ExpectedResults {
     
-    private WebDriver driver;
+    private WebDriver driver = DriverManager.getDriver();
     private YOPmailPage yopMailPage;
 
     @BeforeClass(alwaysRun = true)
     public void setUpPages() {
-        driver = DriverManager.getDriver();
         PageObjectFactoryService<YOPmailPage> yopmailService =
              new PageObjectFactoryService<>(new YopmailFactory());
 
