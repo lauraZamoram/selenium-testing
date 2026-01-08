@@ -9,27 +9,30 @@ import data.URLs;
 import org.testng.Assert;
 import pages.CalculatorPage;
 import utils.TestListener;
-import pages.factory.GcpFactory;
-import pages.factory.PageTypes;
+import pages.factory.GcpCalculatorFactory;
+import pages.factory.GcpHomeFactory;
+import pages.factory.PageObjectFactoryService;
 
 @Listeners({ TestListener.class })
 
-public class GCPTest implements ExpectedResults, URLs, PageTypes {
-
-    private static final GcpFactory gcpFactory = new GcpFactory();
+public class GCPTest implements ExpectedResults, URLs {
 
     private HomePage homePage;
     private CalculatorPage calculatorPage;
 
-    
     @BeforeClass(alwaysRun = true)
-    public void openPage() {
-        homePage = (HomePage) gcpFactory.getPage(GCP_HOME);
-        calculatorPage = (CalculatorPage) gcpFactory.getPage(GCP_CALCULATOR);
+    public void setUpPages() {
+        PageObjectFactoryService<HomePage> homeService = 
+            new PageObjectFactoryService<>(new GcpHomeFactory());
+        PageObjectFactoryService<CalculatorPage> calculatorService 
+            = new PageObjectFactoryService<>(new GcpCalculatorFactory());
+            
+        homePage = homeService.getPage();
+        calculatorPage = calculatorService.getPage();
+
         homePage.openPage(GCP_HOME_URL);
     }
 
-    
     @Test(priority = 1, groups = { "regression", "smoke" })
     public void searchPriceCalculatorTest() {
         homePage.searchPriceCalculator();

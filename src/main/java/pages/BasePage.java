@@ -4,14 +4,13 @@ import java.time.Duration;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.PageFactory;
 import utils.decorators.ClickAction;
 import utils.decorators.ClickActionImpl;
 import utils.decorators.LoggingClickDecorator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import pages.waits.Waits;
 
 /**
  * Abstract base class for page objects that provides common 
@@ -21,8 +20,7 @@ public abstract class BasePage {
 
     protected static final Logger logger = LoggerFactory.getLogger(BasePage.class);
     protected ClickAction clickAction;
-
-    private WebDriverWait wait;
+    private Waits wait;
     public WebDriver driver;
 
     /**
@@ -33,7 +31,7 @@ public abstract class BasePage {
     public BasePage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
-        initWait();
+        wait = new Waits();
         this.clickAction = new LoggingClickDecorator(
                 new ClickActionImpl(),
                 logger);
@@ -62,8 +60,8 @@ public abstract class BasePage {
      * @return The current BasePage instance for method chaining.
      */
     public BasePage clickElement(WebElement element) {
-        wait.until(ExpectedConditions.visibilityOf(element));
-        wait.until(ExpectedConditions.elementToBeClickable(element));
+        wait.waitForVisible(element);
+        wait.waitForClickable(element);
         clickAction.click(element);
         return this;
     }
@@ -77,11 +75,11 @@ public abstract class BasePage {
      * @return The current BasePage instance for method chaining.
      */
     public BasePage clickElement(WebElement elementToClick, WebElement elementToWaitFor) {
-        wait.until(ExpectedConditions.visibilityOf(elementToClick));
+        wait.waitForVisible(elementToClick);
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", elementToClick);
-        wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
+        wait.waitForClickable(elementToClick);
         clickAction.click(elementToClick);
-        wait.until(ExpectedConditions.visibilityOf(elementToWaitFor));
+        wait.waitForVisible(elementToWaitFor);
         return this;
     }
 
@@ -93,7 +91,7 @@ public abstract class BasePage {
      * @return The current BasePage instance for method chaining.
      */
     public BasePage inputString(WebElement element, String data) {
-        wait.until(ExpectedConditions.visibilityOf(element));
+        wait.waitForVisible(element);
         element.sendKeys(data);
         logger.info("Data sent to Input element");
         return this;
@@ -106,7 +104,7 @@ public abstract class BasePage {
      */
     public String switchToNewTabAndGetUrl() {
         String originalTab = driver.getWindowHandle();
-        wait.until(driver -> driver.getWindowHandles().size() > 1);
+        wait.waitForNewTab();
         for (String tab : driver.getWindowHandles()) {
             if (!tab.equals(originalTab)) {
                 driver.switchTo().window(tab);
@@ -123,18 +121,10 @@ public abstract class BasePage {
      * @return The text content of the WebElement.
      */
     public String getText(WebElement webElement) {
-        wait.until(ExpectedConditions.visibilityOf(webElement));
+        wait.waitForVisible(webElement);
         return webElement.getText();
     }
 
-    /**
-     * Initializes the WebDriverWait with a timeout of 10 seconds.
-     * @return The current BasePage instance for method chaining.
-     */
-    private BasePage initWait() {
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        logger.info("Wait initialized");
-        return this;
-    }
+  
 
 }
