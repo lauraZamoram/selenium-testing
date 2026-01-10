@@ -14,6 +14,7 @@ This is a Selenium-based test automation framework built in Java using Maven. It
 - Test suites for smoke and regression testing
 - Decorator pattern for click actions and logging
 - Factory pattern for dynamic page object creation
+- Sigleton pattern for managing the web driver
 
 ## Project Structure
 
@@ -33,15 +34,19 @@ frameworks-task/
 │   │       │   ├── CalculatorPage.java    # Page object for calculator 
 │   │       │   ├── HomePage.java          # Page object for GCP home page
 │   │       │   ├── YOPmailPage.java       # Page object for YOPmail 
-│   │       │   ├── factory/
-│   │       │   │   ├── EmailFactory.java  # Factory for email page objects
-│   │       │   │   ├── GcpFactory.java    # Factory for GCP page objects
-│   │       │   │   ├── PageObjectFactory.java # Main factory for page objects
-│   │       │   │   └── PageTypes.java     # Constants for page types
-│   │       │   └── locators/
-│   │       │       ├── LocatorsCalculatorPage.java # Locators for calculator page
-│   │       │       ├── LocatorsHomePage.java       # Locators for home page
-│   │       │       └── LocatorsYOPmailPage.java    # Locators for YOPmail page
+│   │       │   ├── MarketplacePage.java   # Page object to test that you can get to other pages from the HomePage
+│   │   │   ├── factory/
+│   │   │   │   ├── GcpCalculatorFactory.java  # Factory for GCP calculator page objects
+│   │   │   │   ├── GcpHomeFactory.java        # Factory for GCP home page objects
+│   │   │   │   ├── PageObjectFactory.java     # Main factory for page objects
+│   │   │   │   ├── PageObjectFactoryService.java # Service for page object factories
+│   │   │   │   └── YopmailFactory.java        # Factory for YOPmail page objects
+│   │   │   ├── locators/
+│   │   │   │   ├── LocatorsCalculatorPage.java # Locators for calculator page
+│   │   │   │   ├── LocatorsHomePage.java       # Locators for home page
+│   │   │   │   └── LocatorsYOPmailPage.java    # Locators for YOPmail page
+│   │   │   └── waits/
+│   │   │       └── Waits.java                  # Wait utilities
 │   │       └── utils/
 │   │           ├── DriverManager.java     # WebDriver management utility
 │   │           ├── TestDataReader.java    # Test data reading utility
@@ -92,13 +97,13 @@ frameworks-task/
 ### Smoke Tests
 Run the smoke test suite:
 ```
-mvn test -Dsurefire.suiteXml=src/test/resources/testng-smoke.xml
+mvn test "-Dsurefire.suiteXmlFiles=src/test/resources/testng-smoke.xml"
 ```
 
 ### Regression Tests
 Run the regression test suite:
 ```
-mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-regression.xml
+mvn test "-Dsurefire.suiteXmlFiles=src/test/resources/testng-regression.xml"
 ```
 
 ### Specify Browser

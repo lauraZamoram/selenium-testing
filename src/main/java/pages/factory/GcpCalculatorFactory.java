@@ -8,6 +8,6 @@ public class GcpCalculatorFactory implements PageObjectFactory<CalculatorPage>{
     @Override
     public CalculatorPage getPage() {
         return new CalculatorPage(DriverManager.getDriver());
-    }
+    } 
     
 }
