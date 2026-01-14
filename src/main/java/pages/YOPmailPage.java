@@ -5,13 +5,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import data.InputFields;
-import pages.locators.LocatorsYOPmailPage;
+import static data.InputFields.*;
+import static pages.locators.LocatorsYOPmailPage.*;
 
 /**
  * Page object  to interact with the YOPmail page.
  */
-public class YOPmailPage extends BasePage implements InputFields,LocatorsYOPmailPage{
+public class YOPmailPage extends BasePage {
 
     @FindBy(className = NAME_INPUT_FIELD)
     private WebElement nameInputField;

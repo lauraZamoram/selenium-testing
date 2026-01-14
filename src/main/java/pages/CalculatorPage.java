@@ -3,14 +3,14 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import data.InputFields;
-import pages.locators.LocatorsCalculatorPage;
+import static data.InputFields.*;
+import static pages.locators.LocatorsCalculatorPage.*;
 
 /**
  * Page object to interact with the Google Cloud Calculator page.
  * Provides methods to add resources to estimates, fill forms, and copy link.
  */
-public class CalculatorPage extends BasePage implements LocatorsCalculatorPage, InputFields{
+public class CalculatorPage extends BasePage {
 
     public static String ESTIMATED_SUMMARY = "default text to send email";
     

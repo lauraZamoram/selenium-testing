@@ -3,14 +3,14 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import data.InputFields;
+import static data.InputFields.*;
 import pages.factory.GcpCalculatorFactory;
-import pages.locators.LocatorsHomePage;
+import static pages.locators.LocatorsHomePage.*;
 
 /**
  * Page object to interact with the Google Cloud home page.
  */
-public class HomePage extends BasePage implements LocatorsHomePage, InputFields{
+public class HomePage extends BasePage {
 
     @FindBy(css = SEARCH_BUTTON)
     private WebElement searchButton;

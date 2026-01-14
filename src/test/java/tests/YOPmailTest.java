@@ -6,9 +6,9 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import data.ExpectedResults;
-import data.InputFields;
-import data.URLs;
+import static data.ExpectedResults.*;
+import static data.InputFields.*;
+import static data.URLs.*;
 
 import org.testng.Assert;
 import pages.factory.YopmailFactory;
@@ -19,7 +19,7 @@ import utils.DriverManager;
 import utils.TestListener;
 
 @Listeners({TestListener.class})
-public class YOPmailTest implements InputFields, URLs, ExpectedResults {
+public class YOPmailTest {
     
     private WebDriver driver = DriverManager.getDriver();
     private YOPmailPage yopMailPage;

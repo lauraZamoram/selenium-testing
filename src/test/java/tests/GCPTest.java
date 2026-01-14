@@ -4,8 +4,8 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Listeners;
 import pages.HomePage;
 import org.testng.annotations.Test;
-import data.ExpectedResults;
-import data.URLs;
+import static data.ExpectedResults.*;
+import static data.URLs.*;
 import org.testng.Assert;
 import pages.CalculatorPage;
 import utils.TestListener;
@@ -14,7 +14,7 @@ import pages.factory.PageObjectFactoryService;
 
 @Listeners({ TestListener.class })
 
-public class GCPTest implements ExpectedResults, URLs {
+public class GCPTest {
 
     private HomePage homePage;
     private CalculatorPage calculatorPage;
