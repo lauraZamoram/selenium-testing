@@ -4,7 +4,7 @@ This is a Selenium-based test automation framework built in Java using Maven. It
 
 ## Features
 
-- Page Object Model implementation for maintainable and reusable code
+- Page Object Model implementation for maintainable and reusable code. 
 - Cross-browser testing support (Chrome, Firefox, Edge)
 - TestNG for test management and execution
 - Logging implementation with Log4j2 
