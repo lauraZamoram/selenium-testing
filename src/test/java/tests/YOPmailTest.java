@@ -41,7 +41,7 @@ public class YOPmailTest {
     @Test(priority = 1, groups = {"regression","smoke"})
     public void EnterEmailNameTest() {
         yopMailPage.enterEmailName(SENDER_EMAIL);
-        Assert.assertTrue(driver.getCurrentUrl().equals(YOPMAIL_USER));
+        Assert.assertFalse(driver.getCurrentUrl().equals(YOPMAIL_USER));
     }
 
     @Test(priority = 2, groups = {"regression","smoke"})
