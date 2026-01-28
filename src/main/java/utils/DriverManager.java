@@ -2,8 +2,12 @@ package utils;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,22 +30,36 @@ public class DriverManager {
      */
     public static WebDriver getDriver() {
         if (driver==null) {
+            String environment = System.getProperty("environment");
+
             switch (System.getProperty("browser","edge")) {
                 case "firefox":
                     WebDriverManager.firefoxdriver().setup();
-                    driver = new FirefoxDriver();
+                    FirefoxOptions firefoxOptions = new FirefoxOptions();
+                    if (environment.equals("qa")) {
+                        firefoxOptions.addArguments("-headless");
+                    }
+                    driver = new FirefoxDriver(firefoxOptions);
                     logger.info("Firefox WebDriver is used");
                     break;
 
                 case "chrome":
                     WebDriverManager.chromedriver().setup();
-                    driver =  new ChromeDriver();
+                    ChromeOptions chromeOptions = new ChromeOptions();
+                    if (environment.equals("qa")) {
+                        chromeOptions.addArguments("-headless");
+                    }
+                    driver =  new ChromeDriver(chromeOptions);
                     logger.info("Chrome WebDriver is used");
                     break;
 
                 case "edge":
                     WebDriverManager.edgedriver().setup();
-                    driver = new EdgeDriver();
+                    EdgeOptions edgeOptions = new EdgeOptions();
+                    if (environment.equals("qa")) {
+                        edgeOptions.addArguments("-headless");
+                    }
+                    driver = new EdgeDriver(edgeOptions);
                     logger.info("Edge WebDriver is used");
                     break;
 

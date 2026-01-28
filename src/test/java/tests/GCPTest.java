@@ -32,7 +32,7 @@ public class GCPTest {
     public void openComputeEngineFormTest() {
         calculatorPage.clickAddToEstimate().clickComputeEngine();
         Assert.assertEquals(calculatorPage.getSelectedProductTitle(),
-                "COMPUTE_ENGINE_TITLE");
+                COMPUTE_ENGINE_TITLE);
     }
 
     @Test(priority = 2 , groups = { "regression" })
@@ -42,7 +42,7 @@ public class GCPTest {
 
     @Test(priority = 3, groups = { "regression" })
     public void copyLinkToSendTest() {
-        Assert.assertFalse(
+        Assert.assertTrue(
                 calculatorPage.copyLinkToSend().startsWith(ESTIMATE_PREVIEW_LINK));
 
     }
