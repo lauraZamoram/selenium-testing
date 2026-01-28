@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Calendar;
 
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
@@ -13,48 +12,49 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
-import static utils.DriverManager.*;
-import com.epam.reportportal.service.ReportPortal;
 
+/**
+ * TestListener class that implements ITestListener to handle TestNG test events.
+ */
 public class TestListener implements ITestListener{
 
     private static final Logger logger = LoggerFactory.getLogger(TestListener.class);
-  
-    public void onTestFailure(ITestResult result) {
-
-    logger.error("Test Failed: {} - Error: {}", result.getName(), result.getThrowable().getMessage());
-
-    if (getDriver() != null) {
-        String screenshotPath = saveScreenshot(result.getName());
-        logger.error("Screenshot saved in: " + screenshotPath);
-        File file = new File(screenshotPath);
-       
-		ReportPortal.emitLog("Screenshot saved in Report Portal", "INFO", Calendar.getInstance().getTime(), file);
+    /**
+     * Called when a test method fails and saves a screenshot of the failure.
+     * @param iTestResult the result of the test method that failed
+     */
+    public void onTestFailure(ITestResult iTestResult) {
+        saveScreenshot();
     }
 
-    }
-
-    private static String saveScreenshot(String testName) {
-        String timestamp = ZonedDateTime.now().format(DateTimeFormatter.ofPattern("uuuu-MM-dd_HH-mm-ss"));
-
-        String directory = "./target/screenshots/";
-        File dir = new File(directory);
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
-
-        String screenshotName = testName + "_" + timestamp + ".png";
-        File screenshotFile = new File(dir, screenshotName);
-
+    /**
+     * Saves a screenshot of the current browser state to the target/screenshots directory.
+     * The screenshot is named with the current timestamp.
+     */
+    private void saveScreenshot() {
+        File screenCapture = ((TakesScreenshot) DriverManager
+                .getDriver())
+                .getScreenshotAs(OutputType.FILE);
         try {
-            File srcFile = ((TakesScreenshot) getDriver()).getScreenshotAs(OutputType.FILE);
-            FileUtils.copyFile(srcFile, screenshotFile);
+            FileUtils.copyFile(screenCapture, new File(
+                    "./target/screenshots/"
+                            + getCurrentTimeAsString()
+                            + ".png"));
+            logger.info("Test failed, screenshot saved in: ./target/screenshots/",
+                    getCurrentTimeAsString()
+                    , ".png");
         } catch (IOException e) {
-            e.printStackTrace();
-            System.err.println("Failed to save screenshot for test: " + testName);
+            logger.error("Failed to save screenshot: " , e.getLocalizedMessage());
         }
+    }
 
-        return screenshotFile.getAbsolutePath();
+    /**
+     * Returns the current time as a formatted string.
+     * @return a string representing the current time.
+     */
+    private String getCurrentTimeAsString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("uuuu-MM-dd_HH-mm-ss");
+        return ZonedDateTime.now().format(formatter);
     }
 
 }
